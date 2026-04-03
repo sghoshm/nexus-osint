@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 export const SearchBar = () => {
   const [localQuery, setLocalQuery] = useState('');
   const [isFocused, setIsFocused] = useState(false);
-  const { setQuery, setQueryType, setIsLoading } = useOsintStore();
+  const { query, setQuery, setQueryType, setIsLoading } = useOsintStore();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -69,6 +69,44 @@ export const SearchBar = () => {
           </motion.button>
         </div>
       </form>
+
+      {!query && (
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mt-6 p-5 bg-darker/60 border border-slate-800/80 rounded-2xl backdrop-blur-md shadow-lg"
+        >
+          <div className="text-slate-300 text-sm md:text-base mb-4 leading-relaxed font-light">
+            <span className="text-accent font-semibold tracking-wide">NEXUS</span> is a high-performance Open Source Intelligence (OSINT) platform. It instantly correlates data from multiple public APIs and databases to build comprehensive profiles on digital targets.
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-400">
+             <div className="bg-dark/30 p-4 rounded-xl border border-slate-800/50">
+                <strong className="text-slate-200 block mb-2 flex items-center gap-2">
+                   <Radar className="w-4 h-4 text-accent" /> Supported Targets
+                </strong>
+                <ul className="space-y-1.5 ml-1">
+                   <li><span className="text-success mr-2">•</span>IPv4 Addresses (e.g., 8.8.8.8)</li>
+                   <li><span className="text-success mr-2">•</span>Domains (e.g., example.com)</li>
+                   <li><span className="text-success mr-2">•</span>Email Addresses</li>
+                   <li><span className="text-success mr-2">•</span>Social Media Usernames</li>
+                   <li><span className="text-success mr-2">•</span>Crypto Wallets (BTC, ETH)</li>
+                </ul>
+             </div>
+             <div className="bg-dark/30 p-4 rounded-xl border border-slate-800/50">
+                <strong className="text-slate-200 block mb-2 flex items-center gap-2">
+                   <Search className="w-4 h-4 text-accent" /> How to Use
+                </strong>
+                <ol className="space-y-1.5 ml-1">
+                   <li><span className="text-accent font-mono mr-2">1.</span>Enter target in the search bar</li>
+                   <li><span className="text-accent font-mono mr-2">2.</span>Click "Scan Target" or press Enter</li>
+                   <li><span className="text-accent font-mono mr-2">3.</span>Wait for the engine to aggregate data</li>
+                   <li><span className="text-accent font-mono mr-2">4.</span>Explore the interactive intel modules</li>
+                </ol>
+             </div>
+          </div>
+        </motion.div>
+      )}
     </motion.div>
   );
 };
